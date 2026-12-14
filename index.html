@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roman Adhumeau – Portfolio</title>
-<meta name="claude:search" content="Portfolio d'un étudiant en BTS SIO à la recherche d'une alternance en informatique. La page se présente comme un plan de métro animé : chaque domaine du BTS SIO option SISR (réseaux, serveurs, support, cybersécurité) est une ligne colorée qui mène au terminus Alternance. On y suit le parcours de formation et les stages sur une ligne de métro, un tableau de compétences interactif du référentiel BTS SIO et les expériences en entreprise.">
+<meta name="claude:search" content="Portfolio d'un étudiant en BTS SIO à la recherche d'une alternance en informatique. La page se présente comme un plan de métro animé : chaque domaine du BTS SIO option SISR (réseaux, serveurs, support, cybersécurité) est une ligne colorée qui mène au terminus Alternance. On y suit le parcours de formation et les stages sur une ligne de métro, un tableau de compétences interactif du référentiel BTS SIO et les expériences en entreprise, avec des fiches mission détaillées, des schémas animés et des graphiques (frise chronologique, missions par domaine).">
 <meta name="description" content="Portfolio de Roman Adhumeau, étudiant en BTS SIO option SISR, à la recherche d'une alternance en systèmes et réseaux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1116);--bg2:light-dark(#f4f5f7,#151a21);--ink:light-dark(#101317,#f1f3f6);--mute:light-dark(#4d5560,#a3acb7);--rule:light-dark(#e3e6ea,#262c35);
---blue:light-dark(#0a5cff,#3b7bff);--red:#e6261f;--amber:#ffb400;--green:#00a05a;--violet:#8a4bdb;--grey:#6b7480;--black:light-dark(#101317,#f1f3f6)}
+--blue:light-dark(#0a5cff,#3b7bff);--red:#e6261f;--amber:#c98500;--green:#00a05a;--violet:#8a4bdb;--grey:#6b7480;--black:light-dark(#101317,#f1f3f6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -150,6 +150,102 @@ td .no{color:var(--mute)}
 .card .cs{display:flex;gap:6px}
 .card .cs b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:13px}
 
+/* fiche mission */
+.card{cursor:pointer;transform-style:preserve-3d;will-change:transform}
+.card .more{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--c);background:transparent;color:var(--ink);font:600 15px Figtree,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.card .more:hover{background:var(--c);color:#fff}
+.card .more span{transition:transform .2s}.card .more:hover span{transform:translateX(4px)}
+dialog{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:0;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -30px #000}
+dialog::backdrop{background:rgb(8 12 20/.6);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.dhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:18px 22px;background:var(--c);color:#fff}
+.dhead h3{font-size:clamp(20px,2.6vw,28px);flex:1}
+.dhead small{display:block;font-size:14px;font-weight:600;opacity:.9;margin-bottom:4px}
+.dhead button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font:700 18px Figtree,system-ui,sans-serif;cursor:pointer}
+.dhead button:hover{background:#fff;color:var(--c)}
+.dbody{padding:clamp(18px,3vw,30px);display:grid;gap:22px}
+.dbody .ctx{font-size:17px;color:var(--mute)}
+.mis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:18px;align-items:center;padding:18px;border-radius:18px;background:var(--bg2);animation:slide .5s both}
+.mis:nth-child(2){animation-delay:.08s}.mis:nth-child(3){animation-delay:.16s}
+@keyframes slide{from{opacity:0;transform:translateX(-20px)}}
+.mis h4{margin:0 0 6px;font-size:18px}
+.mis p{color:var(--mute);font-size:16px}
+.mis .dom{display:inline-block;margin-bottom:8px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;color:#fff;background:var(--d)}
+.mis figure{margin:0}
+.mis figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+@media(max-width:620px){.mis{grid-template-columns:minmax(0,1fr)}}
+.dcomp{display:flex;flex-wrap:wrap;gap:8px}
+.dcomp span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:6px 12px 6px 6px;border-radius:999px;background:var(--bg2)}
+.dcomp b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:12px}
+.dnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dnav .btn{min-height:44px;font-size:15px}
+.note2{font-size:13px;color:var(--mute)}
+/* schémas */
+.sch{width:100%;height:auto;display:block}
+.sch text{font:600 12px Figtree,system-ui,sans-serif;fill:var(--ink)}
+.sch .box{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.sch .ink{fill:var(--ink)}
+.sch .wire{fill:none;stroke:var(--d);stroke-width:3;stroke-linecap:round}
+.sch .flow{stroke-dasharray:6 8;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.sch .led{fill:var(--d);animation:blink 1.2s infinite}
+.sch .led:nth-of-type(2n){animation-delay:.4s}.sch .led:nth-of-type(3n){animation-delay:.8s}
+@keyframes blink{50%{opacity:.25}}
+.sch .bar{fill:var(--d);transform-box:fill-box;transform-origin:left;animation:wipe 3s ease-in-out infinite}
+@keyframes wipe{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+.sch .slide{animation:swapsrv 4s ease-in-out infinite}
+@keyframes swapsrv{0%,20%{transform:translateX(0)}45%,55%{transform:translateX(60px);opacity:0}56%{transform:translateX(-60px);opacity:0}80%,100%{transform:translateX(0);opacity:1}}
+.sch .dot{fill:var(--d);offset-rotate:0deg;animation:ride 3s linear infinite}
+.sch .pkt{fill:var(--d);animation:pkt 2s linear infinite}
+@keyframes pkt{from{transform:translateX(0)}to{transform:translateX(104px)}}
+.sch .step{fill:var(--bg);stroke:var(--d);stroke-width:3}
+.sch .glow{fill:var(--d);animation:glow 4s infinite}
+.sch .glow:nth-of-type(2){animation-delay:1s}.sch .glow:nth-of-type(3){animation-delay:2s}.sch .glow:nth-of-type(4){animation-delay:3s}
+@keyframes glow{0%,20%{opacity:1}30%,100%{opacity:.15}}
+/* chiffres */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
+.kpi{padding:22px 24px;border-radius:22px;background:var(--bg2);position:relative;overflow:hidden}
+.kpi strong{display:block;font-size:clamp(44px,6vw,72px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute)}
+.kpi i{position:absolute;right:-20px;top:-20px;width:90px;height:90px;border-radius:50%;border:14px solid var(--c);opacity:.18}
+@media(max-width:700px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.charts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart{padding:22px 24px;border-radius:22px;background:var(--bg2)}
+.chart h3{font-size:20px}
+.chart .sub{font-size:15px;color:var(--mute);margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.gantt{position:relative;margin-top:18px}
+.grow{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:12px}
+.grow>b{font-size:14px}
+.track{position:relative;height:30px;border-radius:6px;background:var(--bg)}
+.seg{position:absolute;top:3px;bottom:3px;min-width:8px;border-radius:4px;background:var(--c);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.6,0,.2,1),filter .2s;cursor:pointer;border:0;padding:0}
+.seg.now{background:repeating-linear-gradient(135deg,var(--c) 0 8px,color-mix(in srgb,var(--c) 70%,var(--bg)) 8px 12px)}
+.go .seg{transform:scaleX(1)}
+.seg:hover,.seg:focus-visible{filter:brightness(1.15)}
+.axis{position:relative;height:22px;margin-left:96px;font-size:13px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.grid{position:absolute;top:0;bottom:22px;left:96px;right:0;pointer-events:none}
+.grid i{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+.tip{position:fixed;z-index:30;pointer-events:none;padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;max-width:260px;opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.hbar{display:grid;gap:12px;margin-top:18px}
+.hrow{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:10px;align-items:center;cursor:default}
+.hrow b{font-size:14px}
+.hrow .t{position:relative;height:30px}
+.hrow .f{height:100%;border-radius:0 4px 4px 0;background:var(--c);width:var(--w);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.go .hrow .f{transform:scaleX(1)}
+.hrow .n{position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--w) + 8px);font-weight:800;font-size:15px}
+/* animations générales */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:4px;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red),var(--amber),var(--green));transform:scaleX(0);transform-origin:left}
+h1 .ch{display:inline-block;animation:rise .7s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.6em) rotate(6deg)}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
 /* contact */
 .contact{background:var(--blue);color:#fff;position:relative;overflow:hidden}
 .contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
@@ -168,22 +264,25 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 
 @media(max-width:860px){.comp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:first-child{padding-inline-start:14px;font-weight:700}.stack td:first-child::before{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.map .ln{stroke-dashoffset:0}.map .fade{opacity:1}.line::after{width:86%}td i{transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.map .ln{stroke-dashoffset:0}.map .fade{opacity:1}.line::after{width:86%}td i{transform:none}html{scroll-behavior:auto}.seg,.hrow .f{transform:none}.js .rv{opacity:1;transform:none}}
 </style>
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header>
+<header style="position:sticky">
   <nav aria-label="Navigation principale">
     <a class="logo" href="#top"><b>RA</b><span>Roman Adhumeau</span></a>
     <div class="links">
       <a href="#profil">Profil</a>
       <a href="#parcours">Parcours</a>
-      <a href="#competences">Compétences</a>
       <a href="#experiences">Expériences</a>
+      <a href="#chiffres">En chiffres</a>
+      <a href="#competences">Compétences</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 </header>
 
 <main id="top">
@@ -192,7 +291,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
       <div class="hero">
         <div>
           <span class="tag"><i></i>Recherche une alternance</span>
-          <h1>Roman Adhumeau</h1>
+          <h1 id="name" aria-label="Roman Adhumeau">Roman Adhumeau</h1>
           <p class="lead">Étudiant en BTS Services informatiques aux organisations, option SISR (solutions d'infrastructure, systèmes et réseaux), je cherche une entreprise pour poursuivre ma formation en alternance.</p>
           <p class="ride" aria-live="polite">Ligne en cours : <em id="ride">Réseaux</em></p>
           <div class="cta">
@@ -238,7 +337,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
   <section class="band alt-bg" id="profil">
     <div class="wrap prof">
       <div>
-        <h2>Profil</h2>
+        <h2 class="rv">Profil</h2>
         <p class="lead" style="margin-top:14px">Passionné par les technologies numériques et l'innovation, je développe mes compétences en gestion et administration des systèmes et réseaux, en analyse des besoins des utilisateurs et en déploiement de solutions adaptées. Mes stages dans des services informatiques publics m'ont appris l'assistance aux utilisateurs, la maintenance de serveurs et le câblage réseau.</p>
       </div>
       <div class="kit">
@@ -251,15 +350,44 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 
   <section class="band" id="parcours">
     <div class="wrap">
-      <h2>Mon parcours, station par station</h2>
+      <h2 class="rv">Mon parcours, station par station</h2>
       <p class="lead" style="margin-top:14px">Formation en bleu, stages en jaune : de mes premiers stages en service informatique jusqu'à l'entreprise qui m'accueillera en alternance.</p>
       <ol class="line" id="line"></ol>
     </div>
   </section>
 
+  <section class="band alt-bg" id="experiences">
+    <div class="wrap">
+      <h2 class="rv">Expériences en entreprise</h2>
+      <p class="lead rv" style="margin-top:14px">Quatre stages dans des services informatiques publics. Ouvrez une fiche pour le détail de chaque mission, avec un schéma de principe animé.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band" id="chiffres">
+    <div class="wrap">
+      <h2 class="rv">En chiffres</h2>
+      <p class="lead rv" style="margin-top:14px">Mon expérience en entreprise, calculée à partir de mon CV.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="charts">
+        <div class="chart rv">
+          <h3>Formation et stages depuis 2020</h3>
+          <p class="sub">Survolez une barre pour voir les dates.</p>
+          <div class="legend"><span style="--c:var(--blue)"><i></i>Formation</span><span style="--c:var(--amber)"><i></i>Stage en entreprise</span></div>
+          <div class="gantt" id="gantt"></div>
+        </div>
+        <div class="chart rv">
+          <h3>Le réseau et le support en tête</h3>
+          <p class="sub">Les 11 missions de stage, classées par domaine.</p>
+          <div class="hbar" id="hbar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band alt-bg" id="competences">
     <div class="wrap">
-      <h2>Tableau de compétences</h2>
+      <h2 class="rv">Tableau de compétences</h2>
       <p class="lead" style="margin-top:14px">Les six compétences du bloc 1 du référentiel BTS SIO. Choisissez une compétence pour voir son détail et les expériences qui la mettent en œuvre.</p>
       <div class="comp">
         <div class="stations" id="stations" role="group" aria-label="Compétences"></div>
@@ -272,13 +400,6 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
     </div>
   </section>
 
-  <section class="band" id="experiences">
-    <div class="wrap">
-      <h2>Expériences en entreprise</h2>
-      <p class="lead" style="margin-top:14px">Quatre stages dans des services informatiques, et les compétences du référentiel BTS SIO qu'ils mobilisent.</p>
-      <div class="cards" id="cards"></div>
-    </div>
-  </section>
 
   <section class="band contact" id="contact">
     <svg class="deco" viewBox="0 0 560 300" aria-hidden="true"><path d="M0 60H200L340 200H560"/><path d="M0 150H150L240 240H560"/><path d="M0 280H120L200 200H560"/></svg>
@@ -300,6 +421,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
     </div>
   </section>
 </main>
+<dialog id="fiche" aria-labelledby="ftitle"></dialog>
+<div class="tip" id="tip" role="tooltip"></div>
 <footer>Roman Adhumeau · Portfolio BTS SIO option SISR</footer>
 
 <script>
@@ -312,6 +435,11 @@ const CONTACT = {
 };
 
 /* f : true = formation (bleu), false = stage (jaune) */
+const FORMATION = [
+  {t: 'Bac pro RISC', w: 'Septembre 2021 – juin 2024 · Lycée Touchard-Washington', a: '2021-09', b: '2024-06'},
+  {t: 'BTS SIO option SISR', w: 'Depuis septembre 2024 · Lycée Malraux', a: '2024-09', b: ''}
+];
+
 const ETAPES = [
   {k: 'Avr.–mai 2020', t: 'Conseil départemental', d: 'Stage au service informatique, Le Mans', f: false},
   {k: 'Juin 2020', t: 'DDFIP', d: 'Stage au service informatique des Finances publiques, Le Mans', f: false},
@@ -353,12 +481,40 @@ const COMP = [
     'Développer son projet professionnel']}
 ];
 
-/* k : numéros des compétences mobilisées (1 à 6) */
+/* Domaines des missions (couleurs des lignes du plan) */
+const DOM = {
+  res: {n: 'Réseau', c: 'var(--blue)'},
+  sup: {n: 'Support', c: 'var(--amber)'},
+  srv: {n: 'Serveurs', c: 'var(--red)'},
+  sec: {n: 'Sécurité', c: 'var(--green)'}
+};
+
+/* k : numéros des compétences mobilisées (1 à 6)
+   m : missions (t titre, d explication, dom domaine, fig schéma : sup, res, baie, srv, sec, rem) */
 const REAL = [
-  {t: 'DDFIP, Finances publiques', s: 'DDFIP 2024', w: 'Mai–juin 2024 · Le Mans', c: 'var(--blue)', m: ['Assistance aux utilisateurs', 'Maintenance des serveurs'], k: [1, 2]},
-  {t: 'SDIS', s: 'SDIS', w: 'Avril–mai 2022 · Coulaine', c: 'var(--red)', m: ['Assistance aux utilisateurs', 'Inventaire de toutes les prises informatiques', 'Rangement des baies de brassage'], k: [1, 2]},
-  {t: 'DDFIP, Finances publiques', s: 'DDFIP 2020', w: 'Juin 2020 · Le Mans', c: 'var(--amber)', m: ['Formatage sécurisé des données', 'Assistance aux utilisateurs', 'Changement des serveurs'], k: [1, 2, 5]},
-  {t: 'Conseil départemental', s: 'Département', w: 'Avril–mai 2020 · Le Mans', c: 'var(--green)', m: ['Brassage de câbles', 'Contrôle de PC à distance', 'Paramétrage de switch'], k: [2, 5]}
+  {t: 'DDFIP, Finances publiques', o: 'DDFIP', s: 'DDFIP 2024', w: 'Mai–juin 2024 · Le Mans', a: '2024-05', b: '2024-06', c: 'var(--blue)', k: [1, 2],
+   x: 'Service informatique de la Direction départementale des finances publiques, l’administration de l’État chargée des impôts et des comptes publics dans le département.',
+   m: [
+    {t: 'Assistance aux utilisateurs', dom: 'sup', fig: 'sup', d: 'Prise en charge des demandes des agents : comprendre le problème, le diagnostiquer sur le poste ou l’application, puis le résoudre ou le transmettre au bon interlocuteur.'},
+    {t: 'Maintenance des serveurs', dom: 'srv', fig: 'srv', d: 'Interventions sur les serveurs du service : contrôle de l’état du matériel et des services, opérations de maintenance pour garantir la continuité du service.'}]},
+  {t: 'SDIS', o: 'SDIS', s: 'SDIS', w: 'Avril–mai 2022 · Coulaine', a: '2022-04', b: '2022-05', c: 'var(--red)', k: [1, 2],
+   x: 'Service informatique du Service départemental d’incendie et de secours, qui équipe et soutient les agents et les centres de secours.',
+   m: [
+    {t: 'Assistance aux utilisateurs', dom: 'sup', fig: 'sup', d: 'Aide aux agents sur leurs postes de travail et leurs équipements informatiques, du signalement du problème jusqu’à sa résolution.'},
+    {t: 'Inventaire de toutes les prises informatiques', dom: 'res', fig: 'res', d: 'Relevé et repérage de chaque prise réseau des locaux, pour disposer d’un état fiable du câblage et savoir à quel port de la baie chaque prise est reliée.'},
+    {t: 'Rangement des baies de brassage', dom: 'res', fig: 'baie', d: 'Remise en ordre des baies réseau : cordons de brassage triés, repérés et rangés, pour faciliter et sécuriser les interventions.'}]},
+  {t: 'DDFIP, Finances publiques', o: 'DDFIP', s: 'DDFIP 2020', w: 'Juin 2020 · Le Mans', a: '2020-06', b: '2020-06', c: 'var(--amber)', k: [1, 2, 5],
+   x: 'Premier passage au service informatique de la Direction départementale des finances publiques.',
+   m: [
+    {t: 'Formatage sécurisé des données', dom: 'sec', fig: 'sec', d: 'Effacement des supports de stockage de façon à ce que les données ne puissent pas être récupérées, avant le réemploi ou la mise au rebut du matériel.'},
+    {t: 'Assistance aux utilisateurs', dom: 'sup', fig: 'sup', d: 'Réponse aux demandes des agents sur leurs postes et leurs logiciels.'},
+    {t: 'Changement des serveurs', dom: 'srv', fig: 'srv', d: 'Participation au remplacement de serveurs par du matériel neuf.'}]},
+  {t: 'Conseil départemental', o: 'Conseil départemental', s: 'Département', w: 'Avril–mai 2020 · Le Mans', a: '2020-04', b: '2020-05', c: 'var(--green)', k: [2, 5],
+   x: 'Service informatique du Conseil départemental, la collectivité qui gère le département.',
+   m: [
+    {t: 'Brassage de câbles', dom: 'res', fig: 'baie', d: 'Raccordement des prises murales aux équipements réseau de la baie à l’aide de cordons de brassage.'},
+    {t: 'Contrôle de PC à distance', dom: 'sup', fig: 'rem', d: 'Prise en main à distance des postes pour dépanner les utilisateurs sans se déplacer.'},
+    {t: 'Paramétrage de switch', dom: 'res', fig: 'res', d: 'Configuration de commutateurs réseau pour raccorder les postes au réseau.'}]}
 ];
 /* ====== Fin du contenu ====== */
 
@@ -384,7 +540,7 @@ $('#matrix').innerHTML = `<thead><tr><th scope="col">Compétence</th>${REAL.map(
 
 /* réalisations */
 const node = c => `<svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M10 23H290"/><circle cx="20" cy="23" r="9"/><circle cx="150" cy="23" r="9"/><circle cx="280" cy="23" r="9"/></svg>`;
-$('#cards').innerHTML = REAL.map((r, j) => `<article class="card" data-j="${j}" style="--c:${r.c}">${node()}<span class="when">${esc(r.w)}</span><h3>${esc(r.t)}</h3><ul>${r.m.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="cs">${r.k.map(k => `<b style="--c:${COMP[k - 1].c}" title="${esc(COMP[k - 1].n)}">C${k}</b>`).join('')}</div></article>`).join('');
+$('#cards').innerHTML = REAL.map((r, j) => `<article class="card rv" data-j="${j}" style="--c:${r.c}">${node()}<span class="when">${esc(r.w)}</span><h3>${esc(r.t)}</h3><ul>${r.m.map(x => `<li>${esc(x.t)}</li>`).join('')}</ul><div class="cs">${r.k.map(k => `<b style="--c:${COMP[k - 1].c}" title="${esc(COMP[k - 1].n)}">C${k}</b>`).join('')}</div><button class="more" type="button">Voir la fiche mission <span aria-hidden="true">→</span></button></article>`).join('');
 
 let cur = -1;
 const pick = i => {
@@ -423,9 +579,95 @@ if (!still) setInterval(() => { si = (si + 1) % states.length; st.textContent = 
 if (still) { $('#map').pauseAnimations?.(); $('#trains').style.display = 'none'; }
 
 /* animations à l'apparition (le contenu est déjà visible) */
-const watch = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('go'); watch.unobserve(en.target); } }), {threshold: .3});
+const watch = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('go'); watch.unobserve(en.target); } }), {threshold: .2});
 watch.observe($('#line'));
 watch.observe($('#matrix'));
+
+/* schémas de principe animés */
+const FIG = {
+  sup: ['Le traitement d’une demande', `<svg class="sch" viewBox="0 0 220 110" aria-hidden="true"><path class="wire" d="M32 50H188"/><path class="wire flow" d="M32 50H188"/>${['Demande', 'Diagnostic', 'Solution', 'Clôture'].map((t, i) => `<circle class="step" cx="${32 + i * 52}" cy="50" r="11"/><circle class="glow" cx="${32 + i * 52}" cy="50" r="6"/><text x="${32 + i * 52}" y="${i % 2 ? 90 : 25}" text-anchor="middle">${t}</text>`).join('')}</svg>`],
+  res: ['Un switch et ses ports', `<svg class="sch" viewBox="0 0 220 110" aria-hidden="true"><rect class="box" x="20" y="40" width="180" height="34" rx="6"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect class="ink" x="${32 + i * 20}" y="52" width="12" height="10" rx="2"/><circle class="led" cx="${38 + i * 20}" cy="47" r="2.5"/>`).join('')}<path class="wire flow" d="M38 74V100M78 74V100M138 74V100"/><text x="110" y="28" text-anchor="middle">Switch</text></svg>`],
+  baie: ['Une baie de brassage', `<svg class="sch" viewBox="0 0 220 110" aria-hidden="true"><rect class="box" x="40" y="6" width="140" height="98" rx="6"/><rect class="box" x="52" y="18" width="116" height="20" rx="3"/><rect class="box" x="52" y="70" width="116" height="20" rx="3"/>${[0, 1, 2, 3, 4].map(i => `<path class="wire flow" d="M${64 + i * 23} 32C${64 + i * 23} 54 ${64 + i * 23} 54 ${64 + i * 23} 76"/><circle class="led" cx="${64 + i * 23}" cy="80" r="2.5"/>`).join('')}<text x="110" y="62" text-anchor="middle" style="font-size:10px">cordons</text><text x="20" y="32" text-anchor="middle" style="font-size:10px">prises</text><text x="20" y="84" text-anchor="middle" style="font-size:10px">switch</text></svg>`],
+  srv: ['Un serveur remplacé dans la baie', `<svg class="sch" viewBox="0 0 220 110" aria-hidden="true"><rect class="box" x="55" y="6" width="110" height="98" rx="6"/>${[0, 1, 2].map(i => `<g class="${i === 1 ? 'slide' : ''}"><rect class="box" x="65" y="${16 + i * 28}" width="90" height="20" rx="3"/><circle class="led" cx="78" cy="${26 + i * 28}" r="3"/><circle class="led" cx="88" cy="${26 + i * 28}" r="3"/><rect class="ink" x="110" y="${24 + i * 28}" width="36" height="4" rx="2"/></g>`).join('')}</svg>`],
+  sec: ['Un disque effacé de façon sûre', `<svg class="sch" viewBox="0 0 220 110" aria-hidden="true"><rect class="box" x="20" y="14" width="64" height="82" rx="8"/><circle class="box" cx="52" cy="48" r="20"/><circle class="ink" cx="52" cy="48" r="4"/><rect class="box" x="100" y="40" width="100" height="16" rx="8"/><rect class="bar" x="102" y="42" width="96" height="12" rx="6"/><text x="150" y="32" text-anchor="middle">Effacement</text><text x="150" y="78" text-anchor="middle">données irrécupérables</text></svg>`],
+  rem: ['Une prise en main à distance', `<svg class="sch" viewBox="0 0 220 110" aria-hidden="true">${[20, 150].map(x => `<rect class="box" x="${x}" y="22" width="50" height="36" rx="4"/><rect class="ink" x="${x + 18}" y="58" width="14" height="10"/><rect class="ink" x="${x + 10}" y="68" width="30" height="4" rx="2"/>`).join('')}<path class="wire" d="M72 40H148" style="stroke-dasharray:4 6"/><circle class="pkt" cx="76" cy="40" r="5"/><text x="45" y="96" text-anchor="middle">Technicien</text><text x="175" y="96" text-anchor="middle">Utilisateur</text></svg>`]
+};
+
+/* fiche mission */
+const dlg = $('#fiche');
+const open = j => {
+  const r = REAL[j];
+  dlg.style.setProperty('--c', r.c);
+  dlg.innerHTML = `<div class="dhead"><h3 id="ftitle"><small>${esc(r.w)}</small>${esc(r.t)}</h3><button type="button" data-x aria-label="Fermer">✕</button></div>
+  <div class="dbody"><p class="ctx">${esc(r.x)}</p>
+  <div style="display:grid;gap:14px">${r.m.map(m => `<div class="mis" style="--d:${DOM[m.dom].c}"><div><span class="dom">${esc(DOM[m.dom].n)}</span><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p></div><figure>${FIG[m.fig][1]}<figcaption>${esc(FIG[m.fig][0])} (schéma de principe)</figcaption></figure></div>`).join('')}</div>
+  <div><h4 style="margin:0 0 10px">Compétences du référentiel mobilisées</h4><div class="dcomp">${r.k.map(k => `<span style="--c:${COMP[k - 1].c}"><b>C${k}</b>${esc(COMP[k - 1].n)}</span>`).join('')}</div></div>
+  <div class="dnav"><button class="btn alt" type="button" data-go="${(j + REAL.length - 1) % REAL.length}">← Stage précédent</button><button class="btn" type="button" data-go="${(j + 1) % REAL.length}">Stage suivant →</button></div></div>`;
+  if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
+  dlg.scrollTop = 0;
+};
+const shut = () => { try { dlg.close(); } catch (e) { dlg.removeAttribute('open'); } };
+$('#cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(+c.dataset.j); });
+dlg.addEventListener('click', e => {
+  if (e.target === dlg || e.target.closest('[data-x]')) return shut();
+  const g = e.target.closest('[data-go]'); if (g) open(+g.dataset.go);
+});
+
+/* inclinaison des cartes au survol */
+if (!still) document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = c.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; c.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`; });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+});
+
+/* chiffres */
+const allM = REAL.flatMap(r => r.m);
+const orgs = new Set(REAL.map(r => r.o)).size;
+const KPI = [[REAL.length, 'stages en service informatique', 'var(--amber)'], [orgs, 'organisations publiques', 'var(--blue)'], [allM.length, 'missions réalisées', 'var(--red)']];
+$('#kpis').innerHTML = KPI.map(k => `<div class="kpi rv" style="--c:${k[2]}"><i></i><strong data-n="${k[0]}">${k[0]}</strong><span>${esc(k[1])}</span></div>`).join('');
+
+/* frise : mois depuis janvier 2020 */
+const now = new Date();
+const mi = v => { const [y, m] = v.split('-').map(Number); return (y - 2020) * 12 + m - 1; };
+const end = (now.getFullYear() - 2020) * 12 + now.getMonth() + 1;
+const pos = v => (v / end * 100).toFixed(2) + '%';
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const seg = (a, b, c, label, now2) => { const s0 = mi(a), s1 = b ? mi(b) + 1 : end; return `<button type="button" class="seg${now2 ? ' now' : ''}" style="--c:${c};left:${pos(s0)};width:${((s1 - s0) / end * 100).toFixed(2)}%" data-tip="${esc(label)}" aria-label="${esc(label)}"></button>`; };
+const years = []; for (let y = 2020; y <= now.getFullYear(); y++) years.push(y);
+$('#gantt').innerHTML = `<div class="grid">${years.map(y => `<i style="left:${pos((y - 2020) * 12)}"></i>`).join('')}</div>
+<div class="grow"><b>Formation</b><div class="track">${FORMATION.map(f => seg(f.a, f.b, 'var(--blue)', f.t + ' · ' + f.w, !f.b)).join('')}</div></div>
+<div class="grow"><b>Stages</b><div class="track">${REAL.map(r => seg(r.a, r.b, 'var(--amber)', r.t + ' · ' + r.w)).join('')}</div></div>
+<div class="axis">${years.map(y => `<span style="left:${pos((y - 2020) * 12)}">${y}</span>`).join('')}</div>`;
+
+/* missions par domaine */
+const per = Object.entries(DOM).map(([k, d]) => ({d, list: allM.filter(m => m.dom === k).map(m => m.t)})).sort((p, q) => q.list.length - p.list.length);
+const max = per[0].list.length;
+$('#hbar').innerHTML = per.map(p => `<div class="hrow" data-tip="${esc(p.d.n + ' : ' + p.list.join(', '))}" tabindex="0"><b>${esc(p.d.n)}</b><div class="t" style="--c:${p.d.c};--w:${(p.list.length / max * 80).toFixed(1)}%"><div class="f"></div><span class="n">${p.list.length}</span></div></div>`).join('');
+
+/* infobulle */
+const tip = $('#tip');
+const showTip = (el, x, y) => { tip.textContent = el.dataset.tip; tip.classList.add('on'); const w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + 'px'; tip.style.top = (y - tip.offsetHeight - 12) + 'px'; };
+document.addEventListener('pointerover', e => { const el = e.target.closest('[data-tip]'); if (el) showTip(el, e.clientX, e.clientY); });
+document.addEventListener('pointermove', e => { const el = e.target.closest('[data-tip]'); if (el) showTip(el, e.clientX, e.clientY); else tip.classList.remove('on'); });
+document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) { const b = el.getBoundingClientRect(); showTip(el, b.left + b.width / 2, b.top); } });
+document.addEventListener('focusout', () => tip.classList.remove('on'));
+
+/* compteurs */
+const countUp = el => { const n = +el.dataset.n; if (still) return; let t0; const step = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+
+/* apparition au défilement */
+const rvObs = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const el = en.target; el.classList.add('in'); const n = el.querySelector('[data-n]'); if (n) countUp(n); rvObs.unobserve(el); }), {threshold: .15});
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.08 + 's'; rvObs.observe(el); });
+watch.observe($('#gantt'));
+watch.observe($('#hbar'));
+
+/* nom lettre par lettre */
+const h1 = $('#name');
+if (!still) { let i = 0; h1.innerHTML = h1.textContent.split(' ').map(w => `<span style="display:inline-block;white-space:nowrap" aria-hidden="true">${[...w].map(ch => `<span class="ch" style="animation-delay:${(i++) * 0.04}s">${esc(ch)}</span>`).join('')}</span>`).join(' '); }
+
+/* barre de progression */
+const bar = $('#prog');
+let ticking = false;
+addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`; ticking = false; }); }, {passive: true});
 
 /* lien actif dans le menu */
 const navs = [...document.querySelectorAll('.links a')];
