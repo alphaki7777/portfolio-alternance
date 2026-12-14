@@ -294,7 +294,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
           <h1 id="name" aria-label="Roman Adhumeau">Roman Adhumeau</h1>
           <p class="lead">Étudiant en BTS Services informatiques aux organisations, option SISR (solutions d'infrastructure, systèmes et réseaux), je cherche une entreprise pour poursuivre ma formation en alternance.</p>
           <p class="ride" aria-live="polite">Ligne en cours : <em id="ride">Réseaux</em></p>
-          <div class="cta">
+          <div class="cta" id="herocta">
             <a class="btn" href="#contact">Me contacter</a>
             <a class="btn alt" href="#experiences">Voir mes expériences</a>
           </div>
@@ -431,7 +431,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 const CONTACT = {
   email: 'adhumeau.roman@gmail.com',
   linkedin: '',   // URL complète du profil LinkedIn
-  cv: ''          // chemin d'un PDF déposé dans le dépôt, ex. 'cv.pdf'
+  cv: 'CV-Roman-Adhumeau.pdf'   // PDF déposé dans le dépôt
 };
 
 /* f : true = formation (bleu), false = stage (jaune) */
@@ -526,7 +526,11 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const links = $('#links');
 if (CONTACT.email) links.insertAdjacentHTML('afterbegin', `<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`);
 if (CONTACT.linkedin) links.insertAdjacentHTML('beforeend', `<a class="btn alt" href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
-if (CONTACT.cv) links.insertAdjacentHTML('beforeend', `<a class="btn alt" href="${esc(CONTACT.cv)}" target="_blank" rel="noopener">Mon CV</a>`);
+if (CONTACT.cv) {
+  const cvBtn = `<a class="btn alt" href="${esc(CONTACT.cv)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Mon CV (PDF)</a>`;
+  links.insertAdjacentHTML('beforeend', cvBtn);
+  $('#herocta').insertAdjacentHTML('beforeend', cvBtn);
+}
 
 /* parcours */
 $('#line').style.setProperty('--n', ETAPES.length);
