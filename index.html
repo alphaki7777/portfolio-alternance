@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roman Adhumeau – Portfolio</title>
-<meta name="claude:search" content="Portfolio d'un étudiant en BTS SIO à la recherche d'une alternance en informatique. La page se présente comme un plan de métro animé : chaque domaine du BTS (réseaux, développement, support, cybersécurité) est une ligne colorée qui mène au terminus Alternance. On y parcourt le parcours de formation, un tableau de compétences interactif du référentiel BTS SIO et des fiches de réalisations.">
-<meta name="description" content="Portfolio de Roman Adhumeau, étudiant en BTS SIO, à la recherche d'une alternance en informatique.">
+<meta name="claude:search" content="Portfolio d'un étudiant en BTS SIO à la recherche d'une alternance en informatique. La page se présente comme un plan de métro animé : chaque domaine du BTS SIO option SISR (réseaux, serveurs, support, cybersécurité) est une ligne colorée qui mène au terminus Alternance. On y suit le parcours de formation et les stages sur une ligne de métro, un tableau de compétences interactif du référentiel BTS SIO et les expériences en entreprise.">
+<meta name="description" content="Portfolio de Roman Adhumeau, étudiant en BTS SIO option SISR, à la recherche d'une alternance en systèmes et réseaux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -64,32 +64,45 @@ nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin-inline:auto
 .map .fade{opacity:0;animation:fade .6s 1.4s forwards}
 @keyframes fade{to{opacity:1}}
 .map .train{fill:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:clamp(28px,4vw,48px);background:var(--rule);border-radius:18px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:clamp(28px,4vw,48px);background:var(--rule);border-radius:18px;overflow:hidden}
 .facts div{background:var(--bg2);padding:18px 22px}
 .facts small{display:block;font-size:14px;color:var(--mute)}
 .facts strong{font-size:19px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}}
 
+/* profil */
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.kit{display:grid;gap:14px}
+.kit>div{background:var(--bg);border-radius:18px;padding:20px 22px}
+.kit h3{font-size:17px;margin-bottom:10px}
+.kit p{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .chip{color:var(--ink);background:var(--bg2)}
+@media(max-width:860px){.prof{grid-template-columns:minmax(0,1fr)}}
 /* parcours */
 .alt-bg{background:var(--bg2)}
-.line{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
-.line::before,.line::after{content:"";position:absolute;left:10%;right:10%;top:22px;height:10px;border-radius:9px;background:var(--rule)}
+.line{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));position:relative}
+.line::before,.line::after{content:"";position:absolute;left:7%;right:7%;top:22px;height:10px;border-radius:9px;background:var(--rule)}
 .line::after{background:var(--blue);right:auto;width:0;transition:width 2.2s cubic-bezier(.6,0,.2,1)}
-.line.go::after{width:80%}
-.line li{position:relative;z-index:1;text-align:center;padding:0 8px}
-.line .dot{display:block;width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:var(--bg);border:7px solid var(--blue);transition:transform .3s}
+.line.go::after{width:86%}
+.line li{position:relative;z-index:1;text-align:center;padding:0 4px}
+.line .dot{display:block;width:48px;height:48px;margin:0 auto 14px;border-radius:50%;background:var(--bg);border:7px solid var(--blue);transition:transform .3s}
 .line li:hover .dot{transform:scale(1.15)}
 .line li:last-child .dot{border-color:var(--red);box-shadow:0 0 0 7px color-mix(in srgb,var(--red) 25%,transparent)}
-.line h3{font-size:18px}
-.line p{font-size:15px;color:var(--mute);margin-top:6px}
+.line h3{font-size:17px}
+.line .k{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.line .stage .dot{border-color:var(--amber)}
+.line p{font-size:14px;color:var(--mute);margin-top:6px}
 .line li:last-child h3{color:var(--red)}
-@media(max-width:760px){
+@media(max-width:980px){
 .line{grid-template-columns:minmax(0,1fr);gap:26px}
 .line::before,.line::after{left:22px;right:auto;top:20px;bottom:20px;width:10px;height:auto}
 .line::after{height:0;transition:height 2.2s cubic-bezier(.6,0,.2,1)}
 .line.go::after{width:10px;height:calc(100% - 40px)}
-.line li{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:18px;text-align:left;padding:0}
-.line .dot{grid-row:span 2;margin:0}
+.line::before,.line::after{left:19px}
+.line li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:18px;text-align:left;padding:0}
+.line .dot{grid-row:span 3;margin:0}
 .line p{margin-top:2px}}
 
 /* compétences */
@@ -122,7 +135,7 @@ td i{display:inline-block;width:18px;height:18px;border-radius:50%;background:va
 td .no{color:var(--mute)}
 
 /* réalisations */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
 .card{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:22px;background:var(--bg2);overflow:hidden;transition:transform .3s,opacity .3s,box-shadow .3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -24px var(--ink)}
 .card.dim{opacity:.35}
@@ -130,6 +143,8 @@ td .no{color:var(--mute)}
 .card svg path{fill:none;stroke:var(--c);stroke-width:8;stroke-linecap:round}
 .card svg circle{fill:var(--bg2);stroke:var(--ink);stroke-width:3.5}
 .card p{color:var(--mute);font-size:16px}
+.card .when{font-size:14px;font-weight:600;color:var(--mute)}
+.card ul{margin:0;padding-left:20px;display:grid;gap:4px}
 .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .card .tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg)}
 .card .cs{display:flex;gap:6px}
@@ -153,7 +168,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 
 @media(max-width:860px){.comp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:first-child{padding-inline-start:14px;font-weight:700}.stack td:first-child::before{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.map .ln{stroke-dashoffset:0}.map .fade{opacity:1}.line::after{width:80%}td i{transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.map .ln{stroke-dashoffset:0}.map .fade{opacity:1}.line::after{width:86%}td i{transform:none}html{scroll-behavior:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -162,9 +177,10 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
   <nav aria-label="Navigation principale">
     <a class="logo" href="#top"><b>RA</b><span>Roman Adhumeau</span></a>
     <div class="links">
+      <a href="#profil">Profil</a>
       <a href="#parcours">Parcours</a>
       <a href="#competences">Compétences</a>
-      <a href="#realisations">Réalisations</a>
+      <a href="#experiences">Expériences</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
@@ -177,21 +193,21 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
         <div>
           <span class="tag"><i></i>Recherche une alternance</span>
           <h1>Roman Adhumeau</h1>
-          <p class="lead">Étudiant en BTS Services informatiques aux organisations (SIO), je cherche une entreprise pour poursuivre ma formation en alternance.</p>
-          <p class="ride" aria-live="polite">Ligne en cours : <em id="ride">Réseaux &amp; systèmes</em></p>
+          <p class="lead">Étudiant en BTS Services informatiques aux organisations, option SISR (solutions d'infrastructure, systèmes et réseaux), je cherche une entreprise pour poursuivre ma formation en alternance.</p>
+          <p class="ride" aria-live="polite">Ligne en cours : <em id="ride">Réseaux</em></p>
           <div class="cta">
             <a class="btn" href="#contact">Me contacter</a>
-            <a class="btn alt" href="#competences">Voir mes compétences</a>
+            <a class="btn alt" href="#experiences">Voir mes expériences</a>
           </div>
         </div>
-        <svg class="map" id="map" viewBox="0 0 700 520" role="img" aria-label="Plan de métro : quatre lignes, réseaux et systèmes, développement, support et cybersécurité, se rejoignent à la station BTS SIO puis mènent au terminus Alternance.">
+        <svg class="map" id="map" viewBox="0 0 700 520" role="img" aria-label="Plan de métro : quatre lignes, réseaux, systèmes et serveurs, support et cybersécurité, se rejoignent à la station BTS SIO puis mènent au terminus Alternance.">
           <path class="ln" id="l1" pathLength="1" style="stroke:var(--blue)" d="M30 70H140L320 250H600"/>
           <path class="ln" id="l2" pathLength="1" style="stroke:var(--red)" d="M30 190H180L255 265H600"/>
           <path class="ln" id="l3" pathLength="1" style="stroke:var(--amber)" d="M30 400H170L290 280H600"/>
           <path class="ln" id="l4" pathLength="1" style="stroke:var(--green)" d="M30 480H140L325 295H600"/>
           <g class="fade">
-            <text x="30" y="52">Réseaux &amp; systèmes</text>
-            <text x="30" y="172">Développement</text>
+            <text x="30" y="52">Réseaux</text>
+            <text x="30" y="172">Systèmes &amp; serveurs</text>
             <text x="30" y="382">Support</text>
             <text x="30" y="462">Cybersécurité</text>
             <circle class="st" cx="30" cy="70" r="11"/><circle class="st" cx="30" cy="190" r="11"/><circle class="st" cx="30" cy="400" r="11"/><circle class="st" cx="30" cy="480" r="11"/>
@@ -211,42 +227,56 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
         </svg>
       </div>
       <div class="facts">
-        <div><small>Formation</small><strong>BTS SIO</strong></div>
-        <div><small>Établissement</small><strong>Lycée Malraux</strong></div>
-        <div><small>Objectif</small><strong>Alternance en informatique</strong></div>
+        <div><small>Formation</small><strong>BTS SIO option SISR</strong></div>
+        <div><small>Établissement</small><strong>Lycée Malraux, Allonnes</strong></div>
+        <div><small>Expérience</small><strong>4 stages en service informatique</strong></div>
+        <div><small>Objectif</small><strong>Alternance systèmes et réseaux</strong></div>
       </div>
     </div>
   </section>
 
-  <section class="band alt-bg" id="parcours">
+  <section class="band alt-bg" id="profil">
+    <div class="wrap prof">
+      <div>
+        <h2>Profil</h2>
+        <p class="lead" style="margin-top:14px">Passionné par les technologies numériques et l'innovation, je développe mes compétences en gestion et administration des systèmes et réseaux, en analyse des besoins des utilisateurs et en déploiement de solutions adaptées. Mes stages dans des services informatiques publics m'ont appris l'assistance aux utilisateurs, la maintenance de serveurs et le câblage réseau.</p>
+      </div>
+      <div class="kit">
+        <div><h3>Savoir-faire</h3><p class="chips"><span class="chip">Inventaire informatique</span><span class="chip">Diagnostic informatique</span><span class="chip">Équipements réseau</span><span class="chip">Protocoles réseau</span><span class="chip">Paramétrage de switch</span><span class="chip">Brassage</span><span class="chip">Maintenance de serveurs</span><span class="chip">Assistance utilisateurs</span></p></div>
+        <div><h3>Langues</h3><p>Français, langue maternelle<br>Anglais, notions de base</p></div>
+        <div><h3>En plus</h3><p>Permis B<br>Musculation, randonnée</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="parcours">
     <div class="wrap">
       <h2>Mon parcours, station par station</h2>
-      <p class="lead" style="margin-top:14px">De la découverte de l'informatique jusqu'à l'entreprise qui m'accueillera en alternance.</p>
+      <p class="lead" style="margin-top:14px">Formation en bleu, stages en jaune : de mes premiers stages en service informatique jusqu'à l'entreprise qui m'accueillera en alternance.</p>
       <ol class="line" id="line"></ol>
     </div>
   </section>
 
-  <section class="band" id="competences">
+  <section class="band alt-bg" id="competences">
     <div class="wrap">
       <h2>Tableau de compétences</h2>
-      <p class="lead" style="margin-top:14px">Les six compétences du bloc 1 du référentiel BTS SIO. Choisissez une compétence pour voir son détail et les réalisations qui la mettent en œuvre.</p>
+      <p class="lead" style="margin-top:14px">Les six compétences du bloc 1 du référentiel BTS SIO. Choisissez une compétence pour voir son détail et les expériences qui la mettent en œuvre.</p>
       <div class="comp">
         <div class="stations" id="stations" role="group" aria-label="Compétences"></div>
         <div class="panel" id="panel" aria-live="polite"></div>
       </div>
       <div class="tablewrap">
         <table class="stack" id="matrix"></table>
-        <p class="note">Les réalisations du tableau sont des exemples, à remplacer par les miennes.</p>
+        <p class="note">Correspondances établies à partir des missions réalisées en stage.</p>
       </div>
     </div>
   </section>
 
-  <section class="band alt-bg" id="realisations">
+  <section class="band" id="experiences">
     <div class="wrap">
-      <h2>Réalisations</h2>
-      <p class="lead" style="margin-top:14px">Les projets menés en cours et en stage, et les compétences du référentiel qu'ils mobilisent.</p>
+      <h2>Expériences en entreprise</h2>
+      <p class="lead" style="margin-top:14px">Quatre stages dans des services informatiques, et les compétences du référentiel BTS SIO qu'ils mobilisent.</p>
       <div class="cards" id="cards"></div>
-      <p class="note">Fiches d'exemple, à remplacer par mes réalisations.</p>
     </div>
   </section>
 
@@ -255,37 +285,41 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
     <div class="wrap">
       <div>
         <h2>Prochaine station : votre entreprise</h2>
-        <p class="lead">Vous cherchez un alternant motivé pour votre service informatique ? Parlons-en.</p>
+        <p class="lead">Vous cherchez un alternant en systèmes et réseaux pour votre service informatique ? Écrivez-moi.</p>
         <div class="cta" id="links">
-          <a class="btn" href="https://github.com/alphaki7777" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+          <a class="btn alt" href="https://github.com/alphaki7777" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
         </div>
       </div>
       <div class="board" aria-label="Panneau d'information">
         <small>Prochains départs</small>
-        <div><span>Formation</span><span>BTS SIO</span></div>
+        <div><span>Formation</span><span>BTS SIO SISR</span></div>
         <div><span>Destination</span><span>Alternance</span></div>
+        <div><span>Départ</span><span>Mulsanne (72)</span></div>
         <div><span>Statut</span><span id="status">À l'heure</span></div>
       </div>
     </div>
   </section>
 </main>
-<footer>Roman Adhumeau · Portfolio BTS SIO</footer>
+<footer>Roman Adhumeau · Portfolio BTS SIO option SISR</footer>
 
 <script>
 {
 /* ====== Contenu à personnaliser ====== */
 const CONTACT = {
-  email: '',      // ex. 'prenom.nom@domaine.fr' : ajoute un bouton e-mail
+  email: 'adhumeau.roman@gmail.com',
   linkedin: '',   // URL complète du profil LinkedIn
   cv: ''          // chemin d'un PDF déposé dans le dépôt, ex. 'cv.pdf'
 };
 
+/* f : true = formation (bleu), false = stage (jaune) */
 const ETAPES = [
-  {t: 'Baccalauréat', d: 'Première station du parcours'},
-  {t: 'BTS SIO, 1re année', d: 'Bases en réseaux, systèmes, développement et support'},
-  {t: 'Stage en entreprise', d: 'Première immersion dans un service informatique'},
-  {t: 'BTS SIO, 2e année', d: 'Approfondissement et projets professionnels'},
-  {t: 'Alternance', d: 'Prochaine station : votre entreprise'}
+  {k: 'Avr.–mai 2020', t: 'Conseil départemental', d: 'Stage au service informatique, Le Mans', f: false},
+  {k: 'Juin 2020', t: 'DDFIP', d: 'Stage au service informatique des Finances publiques, Le Mans', f: false},
+  {k: '2021–2024', t: 'Bac pro RISC', d: 'Lycée Touchard-Washington, Le Mans', f: true},
+  {k: 'Avr.–mai 2022', t: 'SDIS', d: 'Stage au service informatique, Coulaine', f: false},
+  {k: 'Mai–juin 2024', t: 'DDFIP', d: 'Stage au service informatique, Le Mans', f: false},
+  {k: 'Depuis sept. 2024', t: 'BTS SIO option SISR', d: 'Lycée Malraux, Allonnes', f: true},
+  {k: 'Prochaine station', t: 'Alternance', d: 'Votre entreprise', f: true}
 ];
 
 const COMP = [
@@ -321,11 +355,10 @@ const COMP = [
 
 /* k : numéros des compétences mobilisées (1 à 6) */
 const REAL = [
-  {t: 'Gestion de parc avec GLPI', s: 'GLPI', c: 'var(--blue)', d: 'Inventaire du matériel et suivi des demandes des utilisateurs par tickets.', tags: ['GLPI', 'Linux', 'Apache'], k: [1, 2, 5]},
-  {t: 'Annuaire Active Directory', s: 'AD', c: 'var(--green)', d: 'Création des comptes, groupes et stratégies pour un réseau de PME.', tags: ['Windows Server', 'AD DS', 'GPO'], k: [1, 2, 5]},
-  {t: 'Site vitrine responsive', s: 'Site web', c: 'var(--red)', d: 'Conception et mise en ligne d’un site pour une organisation.', tags: ['HTML', 'CSS', 'JavaScript'], k: [3, 4, 5]},
-  {t: 'Projet tutoré en équipe', s: 'Projet', c: 'var(--amber)', d: 'Planification, répartition des tâches et suivi d’un projet à plusieurs.', tags: ['Trello', 'Git'], k: [4, 6]},
-  {t: 'Veille technologique', s: 'Veille', c: 'var(--violet)', d: 'Suivi régulier d’un sujet et synthèse des sources.', tags: ['Flux RSS', 'Synthèse'], k: [3, 6]}
+  {t: 'DDFIP, Finances publiques', s: 'DDFIP 2024', w: 'Mai–juin 2024 · Le Mans', c: 'var(--blue)', m: ['Assistance aux utilisateurs', 'Maintenance des serveurs'], k: [1, 2]},
+  {t: 'SDIS', s: 'SDIS', w: 'Avril–mai 2022 · Coulaine', c: 'var(--red)', m: ['Assistance aux utilisateurs', 'Inventaire de toutes les prises informatiques', 'Rangement des baies de brassage'], k: [1, 2]},
+  {t: 'DDFIP, Finances publiques', s: 'DDFIP 2020', w: 'Juin 2020 · Le Mans', c: 'var(--amber)', m: ['Formatage sécurisé des données', 'Assistance aux utilisateurs', 'Changement des serveurs'], k: [1, 2, 5]},
+  {t: 'Conseil départemental', s: 'Département', w: 'Avril–mai 2020 · Le Mans', c: 'var(--green)', m: ['Brassage de câbles', 'Contrôle de PC à distance', 'Paramétrage de switch'], k: [2, 5]}
 ];
 /* ====== Fin du contenu ====== */
 
@@ -340,17 +373,18 @@ if (CONTACT.linkedin) links.insertAdjacentHTML('beforeend', `<a class="btn alt" 
 if (CONTACT.cv) links.insertAdjacentHTML('beforeend', `<a class="btn alt" href="${esc(CONTACT.cv)}" target="_blank" rel="noopener">Mon CV</a>`);
 
 /* parcours */
-$('#line').innerHTML = ETAPES.map(e => `<li><span class="dot"></span><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></li>`).join('');
+$('#line').style.setProperty('--n', ETAPES.length);
+$('#line').innerHTML = ETAPES.map(e => `<li class="${e.f ? '' : 'stage'}"><span class="dot"></span><span class="k">${esc(e.k)}</span><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></li>`).join('');
 
 /* compétences */
 const count = COMP.map((_, i) => REAL.filter(r => r.k.includes(i + 1)).length);
-$('#stations').innerHTML = COMP.map((c, i) => `<button type="button" id="c${i + 1}" style="--c:${c.c}" aria-pressed="false"><b>C${i + 1}</b><span>${esc(c.n)}</span><small>${count[i]} réal.</small></button>`).join('');
+$('#stations').innerHTML = COMP.map((c, i) => `<button type="button" id="c${i + 1}" style="--c:${c.c}" aria-pressed="false"><b>C${i + 1}</b><span>${esc(c.n)}</span><small>${count[i]} exp.</small></button>`).join('');
 $('#matrix').innerHTML = `<thead><tr><th scope="col">Compétence</th>${REAL.map(r => `<th scope="col">${esc(r.s)}</th>`).join('')}</tr></thead><tbody>` +
   COMP.map((c, i) => `<tr data-i="${i}" style="--c:${c.c}"><td><b>C${i + 1}</b> ${esc(c.n)}</td>${REAL.map(r => `<td>${r.k.includes(i + 1) ? '<i title="mobilisée"></i><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">oui</span>' : '<span class="no">–</span>'}</td>`).join('')}</tr>`).join('') + '</tbody>';
 
 /* réalisations */
 const node = c => `<svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M10 23H290"/><circle cx="20" cy="23" r="9"/><circle cx="150" cy="23" r="9"/><circle cx="280" cy="23" r="9"/></svg>`;
-$('#cards').innerHTML = REAL.map((r, j) => `<article class="card" data-j="${j}" style="--c:${r.c}">${node()}<h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="cs">${r.k.map(k => `<b style="--c:${COMP[k - 1].c}" title="${esc(COMP[k - 1].n)}">C${k}</b>`).join('')}</div><div class="tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+$('#cards').innerHTML = REAL.map((r, j) => `<article class="card" data-j="${j}" style="--c:${r.c}">${node()}<span class="when">${esc(r.w)}</span><h3>${esc(r.t)}</h3><ul>${r.m.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="cs">${r.k.map(k => `<b style="--c:${COMP[k - 1].c}" title="${esc(COMP[k - 1].n)}">C${k}</b>`).join('')}</div></article>`).join('');
 
 let cur = -1;
 const pick = i => {
@@ -363,7 +397,7 @@ const pick = i => {
   const used = REAL.filter(r => r.k.includes(i + 1));
   const p = $('#panel');
   p.style.setProperty('--c', c.c);
-  p.innerHTML = `<h3>C${i + 1} · ${esc(c.n)}</h3><ul>${c.s.map(s => `<li>${esc(s)}</li>`).join('')}</ul><div class="used"><strong>Mise en œuvre :</strong>${used.length ? used.map(r => `<span class="chip">${esc(r.t)}</span>`).join('') : '<span class="chip">aucune réalisation pour l’instant</span>'}</div>`;
+  p.innerHTML = `<h3>C${i + 1} · ${esc(c.n)}</h3><ul>${c.s.map(s => `<li>${esc(s)}</li>`).join('')}</ul><div class="used"><strong>Mise en œuvre :</strong>${used.length ? used.map(r => `<span class="chip">${esc(r.s)}</span>`).join('') : '<span class="chip">à venir en BTS et en alternance</span>'}</div>`;
   p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap');
 };
 $('#stations').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.id.slice(1) - 1); });
@@ -373,7 +407,7 @@ pick(0);
 document.querySelectorAll('.card').forEach(el => el.classList.remove('dim'));
 
 /* ligne en cours (texte tournant) */
-const rides = [['Réseaux & systèmes', 'var(--blue)'], ['Développement', 'var(--red)'], ['Support utilisateurs', 'var(--amber)'], ['Cybersécurité', 'var(--green)']];
+const rides = [['Réseaux', 'var(--blue)'], ['Systèmes & serveurs', 'var(--red)'], ['Support utilisateurs', 'var(--amber)'], ['Cybersécurité', 'var(--green)']];
 const ride = $('#ride');
 let r = 0;
 const turn = () => { r = (r + 1) % rides.length; ride.textContent = rides[r][0]; ride.style.setProperty('--c', rides[r][1]); };

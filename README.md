@@ -11,7 +11,7 @@ Tout le contenu se modifie en haut du script, dans `index.html`, entre `Contenu 
 - `COMP` : les six compétences du bloc 1 du référentiel BTS SIO ;
 - `REAL` : les réalisations. `k` liste les compétences mobilisées (1 à 6), ce qui remplit automatiquement le tableau de compétences.
 
-Les réalisations actuelles sont des exemples, à remplacer.
+Le contenu vient du CV ; le tableau de compétences associe chaque stage aux compétences du référentiel.
 
 ## Mettre en ligne avec GitHub Pages
 
