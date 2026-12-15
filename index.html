@@ -294,6 +294,24 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,1,.4,1)}
 .git .merge .org{color:#c5ccd2}
 .git .merge .dot{width:calc(var(--lw) * 2 + 20px);border-radius:12px;border-color:var(--red);background:var(--red)}
 
+/* CV */
+.cvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.cvgrid{grid-template-columns:minmax(0,1fr)}}
+.cvpts{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:12px}
+.cvpts li{display:grid;gap:2px;padding:12px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--rule);border-left:4px solid var(--red)}
+.cvpts span{color:var(--mute);font-size:15px}
+#cvbtns{display:flex;flex-wrap:wrap;gap:12px}
+.paper{position:relative;display:block;max-width:520px;width:100%;justify-self:center;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgb(0 0 0 / .45),0 0 0 1px var(--rule);transform:perspective(1200px) rotateY(-8deg) rotateX(3deg);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;text-decoration:none}
+.paper:hover,.paper:focus-visible{transform:perspective(1200px) translateY(-6px);box-shadow:0 40px 70px -30px rgb(0 0 0 / .5),0 0 0 2px var(--red)}
+.paper img{display:block;width:100%;height:auto}
+.paper .scan{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(180deg,transparent,rgb(232 37 26 / .14) 85%,rgb(232 37 26 / .7) 100%);transform:translateY(-100%);pointer-events:none}
+.papwrap{display:grid;justify-items:center}
+.in .paper .scan{animation:scan 2.6s .4s cubic-bezier(.4,0,.2,1) 1 forwards}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(560%)}}
+.paper .open{position:absolute;right:14px;bottom:14px;padding:8px 14px;border-radius:8px;background:var(--term);color:#fff;font:600 14px var(--mono);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.paper:hover .open,.paper:focus-visible .open{opacity:1;transform:none}
+@media(hover:none){.paper .open{opacity:1;transform:none}}
+
 /* chiffres */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -390,7 +408,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:first-child{padding-inline-start:14px;font-weight:700}.stack td:first-child::before{display:none}.git{--lw:16px}.strip{grid-template-columns:92px minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}td i,.seg,.hrow .f{transform:none}.badge .ring{stroke-dashoffset:0}.lane i{height:100%}.git .dur .tr i{transform:none}.js .rv{opacity:1;transform:none}.strip i{display:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.paper,.paper:hover{transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}td i,.seg,.hrow .f{transform:none}.badge .ring{stroke-dashoffset:0}.lane i{height:100%}.git .dur .tr i{transform:none}.js .rv{opacity:1;transform:none}.strip i{display:none}html{scroll-behavior:auto}}
 </style>
 <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -408,6 +426,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
       <a href="#chiffres">Chiffres</a>
       <a href="#referentiel">Référentiel</a>
       <a href="#engagement">Engagement</a>
+      <a href="#cv">CV</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
@@ -553,6 +572,27 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
       <h2 class="rv">Au-delà de l'informatique</h2>
       <p class="lead intro rv">Emplois, stage de vente et engagement associatif : relation client, travail en équipe et rythme soutenu.</p>
       <div class="jobs" id="jobs"></div>
+    </div>
+  </section>
+
+  <section class="band alt-bg" id="cv">
+    <div class="wrap cvgrid">
+      <div>
+        <h2 class="rv">Mon CV</h2>
+        <p class="lead intro rv">Une page qui résume mon profil, mes stages, ma formation et mes certifications. Téléchargez-le en PDF ou ouvrez-le dans un nouvel onglet.</p>
+        <ul class="cvpts rv">
+          <li><b>4 stages en informatique</b><span>SOC, support, service informatique, réseau</span></li>
+          <li><b>BTS SIO option SISR</b><span>Lycée André Malraux, Allonnes, 2024–2026</span></li>
+          <li><b>Compétences clés</b><span>Windows Server, Linux, Cisco, pfSense, Proxmox, GLPI</span></li>
+          <li><b>5 certificats et habilitations</b><span>Cisco, ANSSI, PIX, B0-B1, PSC1</span></li>
+        </ul>
+        <div class="cta rv" id="cvbtns"></div>
+      </div>
+      <div class="rv papwrap"><a class="paper" id="cvpaper" target="_blank" rel="noopener" aria-label="Ouvrir le CV de Roman Adhumeau en PDF">
+        <img src="cv-apercu.jpg" width="1075" height="1521" loading="lazy" alt="Aperçu du CV de Roman Adhumeau : technicien systèmes et réseaux, BTS SIO option SISR, en recherche d'alternance.">
+        <span class="scan" aria-hidden="true"></span>
+        <span class="open">Ouvrir le PDF ↗</span>
+      </a></div>
     </div>
   </section>
 
@@ -746,6 +786,7 @@ const typeCmd = async c => {
 /* ---------- contact ---------- */
 const links = $('#links');
 links.innerHTML = [CONTACT.email && `<a class="btn red" href="mailto:${esc(CONTACT.email)}">Écrire un e-mail</a>`, CONTACT.phone && `<a class="btn" href="tel:${esc(CONTACT.phone.replace(/\s/g, ''))}">Appeler</a>`, CONTACT.cv && `<a class="btn alt" href="${esc(CONTACT.cv)}" target="_blank" rel="noopener">${dl}Mon CV (PDF)</a>`, CONTACT.linkedin && `<a class="btn alt" href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`].filter(Boolean).join('');
+if (CONTACT.cv) { $('#cvpaper').href = CONTACT.cv; $('#cvbtns').innerHTML = `<a class="btn red" href="${esc(CONTACT.cv)}" download>${dl}Télécharger le PDF</a><a class="btn alt" href="${esc(CONTACT.cv)}" target="_blank" rel="noopener">Ouvrir dans un onglet</a>`; } else $('#cv').hidden = true;
 if (CONTACT.cv) $('#herocta').insertAdjacentHTML('beforeend', `<a class="btn alt" href="${esc(CONTACT.cv)}" target="_blank" rel="noopener">${dl}Mon CV</a>`);
 $('#cbox').innerHTML = [['E-mail', CONTACT.email], ['Téléphone', CONTACT.phone], ['Secteur', 'Le Mans et Sarthe'], ['Statut', 'Disponible pour une alternance']].filter(r => r[1]).map((r, i) => `<div><small>${esc(r[0])}</small><strong>${esc(r[1])}</strong>${i < 2 ? `<button type="button" data-copy="${esc(r[1])}">Copier</button>` : '<span></span>'}</div>`).join('');
 $('#cbox').addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copié'; } catch (err) { b.textContent = 'Sélectionnez le texte'; } setTimeout(() => { b.textContent = 'Copier'; }, 1800); });
