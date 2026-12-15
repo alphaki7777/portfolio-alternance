@@ -312,6 +312,20 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,1,.4,1)}
 .paper:hover .open,.paper:focus-visible .open{opacity:1;transform:none}
 @media(hover:none){.paper .open{opacity:1;transform:none}}
 
+/* atouts */
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
+@media(max-width:1000px){.vals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.vals{grid-template-columns:minmax(0,1fr)}}
+.val{position:relative;padding:22px 22px 20px;border-radius:14px;background:var(--bg2);border:1px solid var(--rule);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.val:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgb(0 0 0 / .45);border-color:var(--c)}
+.val .no{font:600 13px var(--mono);color:var(--c)}
+.val .big{display:block;font:700 clamp(38px,4vw,52px)/1 var(--head);margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.val .big small{font-size:.45em;font-weight:600;color:var(--mute);margin-left:4px}
+.val h3{font-size:19px;margin:6px 0 6px}
+.val p{color:var(--mute);font-size:15.5px}
+.val::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .9s .2s cubic-bezier(.2,.8,.2,1)}
+.val.in::after,.js .val:not(.rv)::after{transform:none}
+
 /* chiffres */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -320,6 +334,59 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,1,.4,1)}
 .kpi span{color:var(--mute)}
 .charts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:16px}
 @media(max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
+.charts2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:900px){.charts2{grid-template-columns:minmax(0,1fr)}}
+.cfull{margin-top:16px}
+.lgt button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:4px 10px;cursor:pointer;transition:opacity .2s}
+.lgt button[aria-pressed=false]{opacity:.4}
+.lgt button i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.shp{display:inline-flex;align-items:center;gap:6px}
+.shp svg{width:12px;height:12px}
+.gb{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;margin-top:16px}
+.gb .yax{position:relative;height:220px;font-size:12.5px;color:var(--mute)}
+.gb .yax span{position:absolute;right:0;transform:translateY(50%)}
+.gb .plot{position:relative;height:220px;border-bottom:1px solid var(--mute)}
+.gb .plot .gl{position:absolute;left:0;right:0;border-top:1px dashed var(--rule)}
+.gb .cols{position:absolute;inset:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(6px,1.6vw,18px)}
+.gb .yr{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%}
+.gb .b{flex:1;max-width:22px;height:var(--h);min-height:0;border-radius:4px 4px 0 0;background:var(--c);transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .3s,filter .2s;transition-delay:calc(var(--d) * 60ms);border:0;padding:0;cursor:pointer}
+.gb .b.z{min-height:0}
+.gb .b:hover,.gb .b:focus-visible{filter:brightness(1.15)}
+.go .gb .b{transform:none}
+.gb .b.off{opacity:0;pointer-events:none}
+.gb .xax{grid-column:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(6px,1.6vw,18px);font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.lc{margin-top:12px}
+.lc svg{display:block;width:100%;height:auto;overflow:visible}
+.lc .gl{stroke:var(--rule);stroke-dasharray:3 4}
+.lc .ax{fill:var(--mute);font-size:12.5px;font-family:Inter,system-ui,sans-serif}
+.lc .base{stroke:var(--mute)}
+.lc .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1)}
+.lc .area{fill:url(#lcg);opacity:0;transition:opacity 1s 1.4s}
+.go .lc .ln{stroke-dashoffset:0}
+.go .lc .area{opacity:1}
+.lc .pt{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(.3s + var(--d) * 220ms);stroke:var(--bg);stroke-width:2;cursor:pointer}
+.go .lc .pt{opacity:1;transform:none}
+.lc .pt:hover,.lc .pt:focus-visible,.lc .pt.on{transform:scale(1.35)}
+.lc .xh{stroke:var(--mute);stroke-dasharray:2 3;opacity:0}
+.lc .xh.on{opacity:1}
+.lc .end{font:700 14px Inter,system-ui,sans-serif;fill:var(--ink)}
+.dt{margin-top:12px;font-size:14px}
+.dt summary{cursor:pointer;color:var(--mute);font-weight:600}
+.dt table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--rule)}
+.dt td.n,.dt th.n{text-align:right}
+.cbars{display:grid;gap:10px;margin-top:18px}
+.cb{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px;align-items:center;font:inherit;color:inherit;background:none;border:0;padding:4px;border-radius:8px;cursor:pointer;text-align:left}
+@media(max-width:700px){.cb{grid-template-columns:minmax(0,1fr);gap:6px}}
+.cb:hover{background:var(--bg2)}
+.cb .lb{font-size:15px}
+.cb .lb b{display:inline-block;min-width:30px;font:700 13px var(--mono);color:#fff;background:var(--cc);border-radius:5px;padding:2px 6px;margin-right:8px;text-align:center}
+.cb .tr{position:relative;height:26px}
+.cb .f{height:100%;width:var(--w);border-radius:0 4px 4px 0;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.6,0,.2,1);transition-delay:calc(var(--d) * 90ms)}
+.cb .f.z{background:var(--rule);width:6px}
+.go .cb .f,.cfull.in .cb .f{transform:none}
+.cb .n{position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--w) + 10px);font-weight:700;white-space:nowrap}
+.cb .n small{font-weight:500;color:var(--mute);margin-left:6px}
 .chart{padding:22px 24px;border-radius:14px;background:var(--bg);border:1px solid var(--rule)}
 .chart h3{font-size:19px}
 .chart .sub{font-size:15px;color:var(--mute);margin-top:4px}
@@ -408,7 +475,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:first-child{padding-inline-start:14px;font-weight:700}.stack td:first-child::before{display:none}.git{--lw:16px}.strip{grid-template-columns:92px minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.paper,.paper:hover{transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}td i,.seg,.hrow .f{transform:none}.badge .ring{stroke-dashoffset:0}.lane i{height:100%}.git .dur .tr i{transform:none}.js .rv{opacity:1;transform:none}.strip i{display:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.paper,.paper:hover{transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}td i,.seg,.hrow .f{transform:none}.badge .ring{stroke-dashoffset:0}.lane i{height:100%}.gb .b,.cb .f{transform:none}.lc .ln{stroke-dashoffset:0}.lc .pt{opacity:1;transform:none}.lc .area{opacity:1}.git .dur .tr i{transform:none}.js .rv{opacity:1;transform:none}.strip i{display:none}html{scroll-behavior:auto}}
 </style>
 <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -423,7 +490,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
       <a href="#stages">Stages</a>
       <a href="#certifications">Certifications</a>
       <a href="#parcours">Parcours</a>
-      <a href="#chiffres">Chiffres</a>
+      <a href="#chiffres">Données</a>
       <a href="#referentiel">Référentiel</a>
       <a href="#engagement">Engagement</a>
       <a href="#cv">CV</a>
@@ -473,6 +540,14 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
         <div class="rv"><h3>Atouts</h3><p class="chips"><span class="chip">Permis B</span><span class="chip">PSC1</span><span class="chip">Formateur PSC</span><span class="chip">Habilitation électrique B0-B1</span></p></div>
         <div class="rv"><h3>Centres d'intérêt</h3><p>Musculation, randonnée, secourisme</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="atouts">
+    <div class="wrap">
+      <h2 class="rv">Ce que j'apporte à votre équipe</h2>
+      <p class="lead intro rv">Quatre raisons concrètes de me confier une alternance, tirées de mon parcours.</p>
+      <div class="vals" id="vals"></div>
     </div>
   </section>
 
@@ -533,9 +608,25 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 
   <section class="band" id="chiffres">
     <div class="wrap">
-      <h2 class="rv">En chiffres</h2>
-      <p class="lead intro rv">Mon expérience, calculée à partir de mon CV.</p>
+      <h2 class="rv">Tableau de bord</h2>
+      <p class="lead intro rv">Mon parcours en données, calculées à partir de mon CV. Survolez ou touchez les graphiques pour voir le détail.</p>
       <div class="kpis" id="kpis"></div>
+      <div class="charts2">
+        <div class="chart rv go-w" id="chA">
+          <h3>Mon activité, année par année</h3>
+          <p class="sub">Nombre de mois passés en formation, en stage et en emploi chaque année.</p>
+          <div class="legend lgt" id="lgA" role="group" aria-label="Afficher ou masquer une série"></div>
+          <div class="gb" id="gb"></div>
+          <details class="dt"><summary>Voir les données</summary><div id="tbA"></div></details>
+        </div>
+        <div class="chart rv go-w" id="chB">
+          <h3>Mes expériences professionnelles, cumulées</h3>
+          <p class="sub">Chaque point est un stage ou un emploi, à sa date de début.</p>
+          <div class="legend"><span class="shp"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--red)"/></svg>Stage en informatique</span><span class="shp"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="var(--amber)"/></svg>Emploi ou stage hors informatique</span></div>
+          <div class="lc" id="lc"></div>
+          <details class="dt"><summary>Voir les données</summary><div id="tbB"></div></details>
+        </div>
+      </div>
       <div class="charts">
         <div class="chart rv">
           <h3>Études, stages et emplois depuis 2021</h3>
@@ -548,6 +639,11 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
           <p class="sub">Les missions de mes stages en informatique, par domaine.</p>
           <div class="hbar" id="hbar"></div>
         </div>
+      </div>
+      <div class="chart rv cfull">
+        <h3>Les compétences du BTS que j'ai mobilisées</h3>
+        <p class="sub">Nombre de stages ou de certifications où j'ai mis en œuvre chaque compétence du référentiel. Cliquez sur une barre pour voir le détail dans le tableau de compétences.</p>
+        <div class="cbars" id="cbars"></div>
       </div>
     </div>
   </section>
@@ -929,7 +1025,12 @@ gfil.addEventListener('click', e => {
 
 /* ---------- chiffres ---------- */
 const ITM = STAGES.flatMap(s => s.m);
-const KPI = [[STAGES.length, 'stages en informatique', 'var(--red)'], [STAGES.length + JOBS.length, 'expériences au total', 'var(--amber)'], [CERTS.length - 1, 'certificats et habilitations', 'var(--green)'], [395, 'points sur PIX', 'var(--violet)']];
+const mon = v => { const [y, m] = v.split('-').map(Number); return y * 12 + m - 1; };
+const NOWM = new Date().getFullYear() * 12 + new Date().getMonth();
+const len = (a, b) => (b ? mon(b) : NOWM) - mon(a) + 1;
+const stageMonths = STAGES.reduce((t, s) => t + len(s.a, s.b), 0);
+const formYears = FORMATION.reduce((t, f) => t + Math.round(len(f.a, f.b) / 12), 0);
+const KPI = [[stageMonths, 'mois de stage en informatique, environ', 'var(--red)'], [formYears, 'années de formation en réseaux et systèmes', 'var(--blue)'], [STAGES.length + JOBS.length, 'expériences professionnelles', 'var(--amber)'], [CERTS.length - 1, 'certificats et habilitations', 'var(--green)']];
 $('#kpis').innerHTML = KPI.map(k => `<div class="kpi rv" style="--c:${k[2]}"><strong data-n="${k[0]}">${k[0]}</strong><span>${esc(k[1])}</span></div>`).join('');
 const now = new Date(), Y0 = 2021;
 const mi = v => { const [y, m] = v.split('-').map(Number); return (y - Y0) * 12 + m - 1; };
@@ -946,6 +1047,65 @@ $('#gantt').innerHTML = `<div class="grid">${years.map(y => `<i style="left:${po
 const per = Object.entries(DOM).map(([k, d]) => ({d, list: ITM.filter(m => m.dom === k).map(m => m.t)}));
 const max = Math.max(...per.map(p => p.list.length));
 $('#hbar').innerHTML = per.map(p => `<div class="hrow" data-tip="${esc(p.d.n + ' : ' + p.list.join(', '))}" tabindex="0"><b>${esc(p.d.n)}</b><div class="t" style="--c:${p.d.c};--w:${(p.list.length / max * 78).toFixed(1)}%"><div class="f"></div><span class="n">${p.list.length}</span></div></div>`).join('');
+
+/* graphique A : mois par année et par catégorie */
+const SER = [
+  {k: 'st', n: 'Stages en informatique', c: 'var(--red)', r: STAGES},
+  {k: 'fo', n: 'Formation', c: 'var(--blue)', r: FORMATION},
+  {k: 'em', n: 'Emplois et stage de vente', c: 'var(--amber)', r: JOBS.filter(j => j.a)}
+];
+const Y1 = new Date().getFullYear(), YRS = []; for (let y = 2021; y <= Y1; y++) YRS.push(y);
+SER.forEach(se => { const set = new Set(); se.r.forEach(x => { for (let m = mon(x.a); m <= (x.b ? mon(x.b) : NOWM); m++) set.add(m); }); se.v = YRS.map(y => [...set].filter(m => Math.floor(m / 12) === y).length); });
+const gl = [0, 3, 6, 9, 12];
+$('#gb').innerHTML = `<div class="yax">${gl.map(g => `<span style="bottom:${g / 12 * 100}%">${g}</span>`).join('')}</div>
+<div class="plot">${gl.slice(1).map(g => `<i class="gl" style="bottom:${g / 12 * 100}%"></i>`).join('')}<div class="cols">${YRS.map((y, yi) => `<div class="yr">${SER.map(se => { const v = se.v[yi]; return `<button type="button" class="b" data-k="${se.k}" style="--c:${se.c};--h:${(v / 12 * 100).toFixed(1)}%;--d:${yi * 3}" data-tip="${esc(y + ' · ' + se.n + ' : ' + v + ' mois')}" aria-label="${esc(y + ', ' + se.n + ' : ' + v + ' mois')}"></button>`; }).join('')}</div>`).join('')}</div></div>
+<div class="xax">${YRS.map(y => `<span>${y}</span>`).join('')}</div>`;
+$('#lgA').innerHTML = SER.map(se => `<button type="button" data-k="${se.k}" aria-pressed="true" style="--c:${se.c}"><i></i>${esc(se.n)}</button>`).join('');
+$('#lgA').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $$(`#gb .b[data-k="${b.dataset.k}"]`).forEach(x => x.classList.toggle('off', !on)); });
+$('#tbA').innerHTML = `<table><thead><tr><th>Année</th>${SER.map(se => `<th class="n">${esc(se.n)}</th>`).join('')}</tr></thead><tbody>${YRS.map((y, yi) => `<tr><td>${y}</td>${SER.map(se => `<td class="n">${se.v[yi]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+/* graphique B : expériences cumulées */
+const EVB = [...STAGES.map(s => ({a: s.a, t: 'Stage · ' + s.t, it: true})), ...JOBS.filter(j => j.a).map(j => ({a: j.a, t: j.t + ' · ' + j.o.split(' · ')[0], it: false}))].sort((p, q) => mon(p.a) - mon(q.a));
+EVB.forEach((e, i) => e.n = i + 1);
+const narrow = ($('#lc').clientWidth || 600) < 520, W = narrow ? 400 : 600, H = narrow ? 300 : 330, PL = 30, PR = narrow ? 86 : 92, PT = 14, PB = 30;
+const m0 = mon(EVB[0].a.slice(0, 4) + '-01'), m1 = NOWM + 1, ymax = Math.ceil(EVB.length / 2) * 2;
+const X = m => PL + (m - m0) / (m1 - m0) * (W - PL - PR), Yv = v => PT + (1 - v / ymax) * (H - PT - PB);
+let dP = `M${X(m0).toFixed(1)},${Yv(0).toFixed(1)}`;
+EVB.forEach(e => { const x = X(mon(e.a)).toFixed(1); dP += ` H${x} V${Yv(e.n).toFixed(1)}`; });
+dP += ` H${X(m1).toFixed(1)}`;
+const L = EVB.reduce((t, e, i) => t + (X(mon(e.a)) - X(i ? mon(EVB[i - 1].a) : m0)) + (Yv(e.n - 1) - Yv(e.n)), 0) + (X(m1) - X(mon(EVB.at(-1).a)));
+const yTicks = []; for (let v = 0; v <= ymax; v += 2) yTicks.push(v);
+const xYears = []; for (let y = Math.floor(m0 / 12); y <= Math.floor(NOWM / 12); y++) xYears.push(y);
+$('#lc').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Expériences professionnelles cumulées : de 1 en ${EVB[0].a.slice(0, 4)} à ${EVB.length} aujourd'hui">
+<defs><linearGradient id="lcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--red)" stop-opacity=".18"/><stop offset="1" stop-color="var(--red)" stop-opacity="0"/></linearGradient></defs>
+${yTicks.map(v => `<line class="gl" x1="${PL}" x2="${W - PR}" y1="${Yv(v)}" y2="${Yv(v)}"/><text class="ax" x="${PL - 8}" y="${Yv(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+<line class="base" x1="${PL}" x2="${W - PR}" y1="${Yv(0)}" y2="${Yv(0)}"/>
+${xYears.map(y => `<text class="ax" x="${X(y * 12)}" y="${H - 8}" text-anchor="middle">${y}</text>`).join('')}
+<path class="area" d="${dP} V${Yv(0)} H${X(m0)} Z"/>
+<path class="ln" d="${dP}" style="--L:${Math.ceil(L)}"/>
+<line class="xh" id="xh" y1="${PT}" y2="${Yv(0)}"/>
+${EVB.map((e, i) => { const x = X(mon(e.a)), y = Yv(e.n), lab = `${e.t} · ${e.a.split('-').reverse().join('/')} · ${e.n}e expérience`; return e.it ? `<circle class="pt" cx="${x}" cy="${y}" r="6.5" fill="var(--red)" style="--d:${i}" tabindex="0" data-x="${x}" data-tip="${esc(lab)}" aria-label="${esc(lab)}"/>` : `<rect class="pt" x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="var(--amber)" style="--d:${i}" tabindex="0" data-x="${x}" data-tip="${esc(lab)}" aria-label="${esc(lab)}"/>`; }).join('')}
+<text class="end" x="${X(m1) + 8}" y="${Yv(EVB.length) + 5}">${EVB.length} expériences</text>
+</svg>`;
+const xh = $('#xh');
+$('#lc').addEventListener('pointerover', e => { const p = e.target.closest('.pt'); if (p) { xh.setAttribute('x1', p.dataset.x); xh.setAttribute('x2', p.dataset.x); xh.classList.add('on'); } });
+$('#lc').addEventListener('pointerout', e => { if (e.target.closest('.pt')) xh.classList.remove('on'); });
+$('#tbB').innerHTML = `<table><thead><tr><th>Début</th><th>Expérience</th><th class="n">Cumul</th></tr></thead><tbody>${EVB.map(e => `<tr><td>${e.a.split('-').reverse().join('/')}</td><td>${esc(e.t)}</td><td class="n">${e.n}</td></tr>`).join('')}</tbody></table><p style="margin-top:6px;color:var(--mute)">Le service civique à la Croix-Rouge n'apparaît pas : ses dates ne sont pas renseignées.</p>`;
+
+/* graphique C : compétences du référentiel */
+const CC = COMP.map((c, i) => ({i, c, n: COLS.filter(r => r.k.includes(i + 1)), })).sort((p, q) => q.n.length - p.n.length || p.i - q.i);
+const cmax = Math.max(...CC.map(x => x.n.length));
+$('#cbars').innerHTML = CC.map((x, d) => `<button type="button" class="cb" data-i="${x.i}" data-tip="${esc(x.n.length ? 'Mobilisée : ' + x.n.map(r => r.t).join(', ') : 'Pas encore illustrée par un stage')}" aria-label="${esc('C' + (x.i + 1) + ' ' + x.c.n + ' : ' + x.n.length)}"><span class="lb" style="--cc:${x.c.c}"><b>C${x.i + 1}</b>${esc(x.c.n)}</span><span class="tr" style="--w:${x.n.length ? (x.n.length / cmax * 68).toFixed(1) : 0}%;--d:${d}"><span class="f${x.n.length ? '' : ' z'}" style="display:block"></span><span class="n">${x.n.length}<small>${x.n.length > 1 ? 'expériences' : x.n.length ? 'expérience' : 'à venir'}</small></span></span></button>`).join('');
+$('#cbars').addEventListener('click', e => { const b = e.target.closest('.cb'); if (!b) return; $('#referentiel').scrollIntoView({behavior: still ? 'auto' : 'smooth'}); pick(+b.dataset.i); });
+
+/* atouts */
+const VALS = [
+  {c: 'var(--red)', v: STAGES.length, u: 'stages', t: 'De l’expérience terrain', d: 'Dans un SOC, une administration, des lycées et un service d’incendie et de secours : je connais déjà le quotidien d’un service informatique.'},
+  {c: 'var(--blue)', v: formYears, u: 'ans', t: 'Un socle technique solide', d: 'Bac pro RISC puis BTS SIO SISR : systèmes Windows et Linux, réseaux Cisco, sécurité et virtualisation.'},
+  {c: 'var(--amber)', v: Math.max(1, Math.floor(len(JOBS.find(j => j.a && !j.b)?.a || '2025-10', '') / 12)), u: 'an de CDI', t: 'De la fiabilité', d: 'Un CDI tenu chaque week-end en parallèle de mes études : ponctualité, rythme soutenu et travail en équipe.'},
+  {c: 'var(--green)', v: CERTS.length - 1, u: 'certificats', t: 'Du sens du service', d: 'Support aux utilisateurs en stage et formateur aux premiers secours : je sais écouter et expliquer simplement.'}
+];
+$('#vals').innerHTML = VALS.map((v, i) => `<article class="val rv" style="--c:${v.c}"><span class="no">0${i + 1}</span><span class="big"><span data-n="${v.v}">${v.v}</span><small>${esc(v.u)}</small></span><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p></article>`).join('');
 
 const tip = $('#tip');
 const showTip = (el, x, y) => { tip.textContent = el.dataset.tip; tip.classList.add('on'); const w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px'; };
@@ -995,7 +1155,7 @@ const h1 = $('#name');
 if (!still) { let i = 0; h1.innerHTML = h1.textContent.split(' ').map(w => `<span style="display:inline-block;white-space:nowrap" aria-hidden="true">${[...w].map(ch => `<span class="ch" style="animation-delay:${(i++) * 0.035}s">${esc(ch)}</span>`).join('')}</span>`).join(' '); }
 const countUp = el => { const n = +el.dataset.n; if (still) return; let t0; const step = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 1300); el.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
 const watch = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('go'); watch.unobserve(en.target); } }), {threshold: .2});
-['#matrix', '#gantt', '#hbar', '#certs'].forEach(s => watch.observe($(s)));
+['#matrix', '#gantt', '#hbar', '#certs', '#chA', '#chB'].forEach(s => watch.observe($(s)));
 const rvObs = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const el = en.target; el.classList.add('in'); const n = el.querySelector('[data-n]'); if (n) countUp(n); rvObs.unobserve(el); }), {threshold: .12});
 $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.07 + 's'; rvObs.observe(el); });
 const bar = $('#prog');
